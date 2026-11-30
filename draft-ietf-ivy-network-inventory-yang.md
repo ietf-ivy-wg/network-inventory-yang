@@ -619,9 +619,9 @@ Specifically, the following subtrees and data nodes have particular sensitivitie
 
 - "/nwi:network-inventory/nwi:network-elements"
 
-> This subtree reports the inventory information for all the network elements and their hardware components deployed within the network as well as of the software images being discovered as running on these network elements and components. Unauthorized access to this subtree can disclose this information. A malicious attacker can use this information to perform targeted attacks against network elements, hardware components or software images with known vulnerabilities.
+> This subtree reports the inventory information for all the network elements and their hardware components deployed within the network (such as manufacturer names, product names, part numbers, and hardware revisions) as well as the running software images (including their names, revisions, and applied patches). Unauthorized access to this subtree can disclose these product and version details, allowing a malicious attacker to perform targeted attacks against network elements, hardware components, or software images with known vulnerabilities.
 
-> In large networks, the massive volume of reported data can cause scalability issues, as reported in {{scalability}}. A malicious attacker could leverage this to cause  resource exhaustion.
+> In large networks, the massive volume of reported data can cause scalability issues, as reported in {{scalability}}. A malicious attacker could leverage this to cause resource exhaustion.
 
 Modules that use the groupings that are defined in this document
 should identify the corresponding security considerations. For example, reusing the "component-attributes" grouping may expose sensitive information.
