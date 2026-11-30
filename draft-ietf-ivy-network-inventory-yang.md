@@ -463,7 +463,7 @@ For example, one Operating System and one or more application software images ca
 
 For each software image running on the entity, the name and version information are provided.
 
-The representation of   within the
+The representation of inactive or standby software images within the
 network inventory is outside the scope of this document and it can be
 addressed by augmenting the base inventory model, such as the
 extension defined in {{?I-D.ietf-ivy-network-inventory-software}}.
