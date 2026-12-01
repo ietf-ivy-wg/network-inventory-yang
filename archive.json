@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T04:47:30.380573+00:00",
+  "timestamp": "2026-12-01T13:16:42.129384+00:00",
   "repo": "ietf-ivy-wg/network-inventory-yang",
   "labels": [
     {
@@ -13545,6 +13545,73 @@
       },
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 193,
+      "id": "PR_kwDOKiDYo88AAAABS67ryQ",
+      "title": "Addressed Deb Cooley's follow-up comments",
+      "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/pull/193",
+      "state": "OPEN",
+      "author": "italobusi",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Apologies for the delay, in line w/ [DC].  I did not sift through the\r\ngithub PR...\r\n\r\nDeb\r\n\r\n\r\nOn Mon, Nov 16, 2026 at 5:31\u202fPM Italo Busi <Italo.Busi@huawei.com> wrote:\r\n\r\n> Hi Deb,\r\n>\r\n> Thanks a lot for your review and comments\r\n>\r\n> Please find our feedbacks in line below, marked as \"[Authors]\"\r\n>\r\n> We are still working on the draft updates to address yours and other IESG\r\n> and Telechat review comments on github and we will let you know when the\r\n> updated I-D has been published\r\n>\r\n> In the meanwhile, if you wish, you can check the on-going work in github:\r\n>\r\n> https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187\r\n>\r\n> Thanks, Italo (on behalf of co-authors/contributors)\r\n>\r\n> > -----Original Message-----\r\n> > From: Deb Cooley via Datatracker <noreply@ietf.org>\r\n> > Sent: domenica 4 ottobre 2026 06:59\r\n> > To: The IESG <iesg@ietf.org>\r\n> > Cc: [draft-ietf-ivy-network-inventory-yang@ietf.org](mailto:draft-ietf-ivy-network-inventory-yang@ietf.org); [ivy-chairs@ietf.org](mailto:ivy-chairs@ietf.org);\r\n> > [ivy@ietf.org](mailto:ivy@ietf.org); [manzoro.ietf@gmail.com](mailto:manzoro.ietf@gmail.com)\r\n> > Subject: [Ivy] Deb Cooley's No Objection on\r\n> draft-ietf-ivy-network-inventory-\r\n> > yang-20: (with COMMENT)\r\n> >\r\n> > Deb Cooley has entered the following ballot position for\r\n> > draft-ietf-ivy-network-inventory-yang-20: No Objection\r\n> >\r\n> > When responding, please keep the subject line intact and reply to all\r\n> email\r\n> > addresses included in the To and CC lines. (Feel free to cut this\r\n> introductory\r\n> > paragraph, however.)\r\n> >\r\n> >\r\n> > Please refer to\r\n> > https://www.ietf.org/about/groups/iesg/statements/handling-ballot-\r\n> > positions/\r\n> > for more information about how to handle DISCUSS and COMMENT positions.\r\n> >\r\n> >\r\n> > The document, along with other ballot positions, can be found here:\r\n> > https://datatracker.ietf.org/doc/draft-ietf-ivy-network-inventory-yang/\r\n> >\r\n> >\r\n> >\r\n> > ----------------------------------------------------------------------\r\n> > COMMENT:\r\n> > ----------------------------------------------------------------------\r\n> >\r\n> >\r\n> > Thanks to Valery Smyslov for their secdir review.\r\n> >\r\n> > Section 3.2, para 2, sentence 2:  It is unusual to use the term being\r\n> defined\r\n> > 'running' in the definition.  Perhaps the word 'executing' might be an\r\n> option?\r\n> > Or is the intent to define the difference between software images and\r\n> > software\r\n> > modules?\r\n> >\r\n>\r\n> [Authors]\r\n>\r\n> We will clarify that \"software image\" is a software binary image which can\r\n> be run on a system with lifecycle state (e.g., running, inactive/standby)\r\n> and use the term \"software image\" instead of \"software module\" for\r\n> consistency\r\n>\r\n> We would prefer to keep the term \"running\" that \"executing\" because\r\n> \"executing\" is a per-instruction state while \"running\" is a lifecycle state\r\n> for a software image.\r\n\r\n[\\Authors]\r\n>\r\n\r\n[DC]  apologies, this should have referenced 3.3.2:   I'm not arguing that\r\nthe word 'running' should not be used. I'm explaining that one can't define\r\n'running' by saying \" ...the controller has discovered as running in the\r\nnetwork element...\".  What does 'running' mean here?  (clearly not\r\nexecuting per your last response)\r\n\r\n>\r\n> > Section 3.4:  Is this an update to RFC 8348?  If so, that should be\r\n> stated up\r\n> > front.  It would not be shocking for an RFC published 8 years ago to\r\n> benefit\r\n> > from an update.\r\n> >\r\n>\r\n> [Authors]\r\n>\r\n> This document is not updating RFC 8348: it is just referencing it, trying\r\n> to align with and describing the cases where different design choices were\r\n> considered appropriate\r\n>\r\n> We have got a similar comment from Med and we will change the title of\r\n> section 3.4 to \"Differences from RFC 8348\"\r\n>\r\n> [\\Authors]\r\n>\r\n\r\n[DC] so you differ from RFC 8348 based on experience, but you are not\r\nupdating it.  That is interesting.  I'll leave that one to Mahesh.\r\n\r\n>\r\n> > Section 3.4.2, last para:  Does 'name' really mean 'component name'?  Or\r\n> is\r\n> > there another form of 'name'?  The fact that there are components and\r\n> > component-id as two distinct entities is confusing (to me, anyway).\r\n> >\r\n> [Authors]\r\n>\r\n> The 'name' and 'component-id' are two attributes of the component, What\r\n> about the following rephrasing:\r\n>\r\n> OLD\r\n>\r\n> \"Instead, the name is defined as an optional attribute and the\r\n> component-id is defined as the key for the component list (in alignment\r\n> with the approach followed for the network-element list).\"\r\n>\r\n> NEW\r\n>\r\n> \"Instead, the component name is defined as an optional attribute and the\r\n> component-id attribute is defined as the key for the component list (in\r\n> alignment with the approach followed for the network-element list).\"\r\n>\r\n> [\\Authors]\r\n>\r\n[DC]  better, TY\r\n\r\n>\r\n> > Section 7, bullet 1:  The example that comes to my mind with respect to\r\n> > sensitive information is version/patch level for hw/sw running on a\r\n> network.\r\n> > This isn't stated directly, but I assume that is what is reported in that\r\n> > subtree.\r\n> >\r\n>\r\n> [Authors] Correct: everything is defined under the '/nwi:network-elements'\r\n> subtree\r\n>\r\n[DC] consider making this more obvious.\r\n\r\n>\r\n> >\r\n> >\r\n> > _______________________________________________\r\n> > Ivy mailing list -- [ivy@ietf.org](mailto:ivy@ietf.org)\r\n> > To unsubscribe send an email to [ivy-leave@ietf.org](mailto:ivy-leave@ietf.org)\r\n>\r\n\r\n---\r\n\r\nSee: https://mailarchive.ietf.org/arch/msg/ivy/X3c3t8kcKur01HAuV7HBXMH82YI/\r\n\r\n---\r\n\r\nSee [I-D diff](https://author-tools.ietf.org/api/iddiff?url_1=https://ietf-ivy-wg.github.io/network-inventory-yang/iesg-review-00/draft-ietf-ivy-network-inventory-yang.txt&url_2=https://italobusi.github.io/network-inventory-yang/deb-follow-up/draft-ietf-ivy-network-inventory-yang.txt)",
+      "createdAt": "2026-11-30T11:52:54Z",
+      "updatedAt": "2026-11-30T14:21:58Z",
+      "baseRepository": "ietf-ivy-wg/network-inventory-yang",
+      "baseRefName": "iesg-review-00",
+      "baseRefOid": "c8a491d960b2da911389c40183d25146acd6fdbc",
+      "headRepository": "italobusi/network-inventory-yang",
+      "headRefName": "deb-follow-up",
+      "headRefOid": "75b833295ef5c1e4f8a380e193a4a5b644a57936",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOKiDYo88AAAABbFdFwA",
+          "commit": {
+            "abbreviatedOid": "454e626"
+          },
+          "author": "manzoro",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Please check one comment from my side.\nEverything else looks fine\n",
+          "createdAt": "2026-11-30T13:02:09Z",
+          "updatedAt": "2026-11-30T13:04:16Z",
+          "comments": [
+            {
+              "originalPosition": 13,
+              "body": "Not clear why \"inactive or standby software modules\" has been removed, the sentence seems incomplete. I think the only required change was s/modules/images",
+              "createdAt": "2026-11-30T13:02:09Z",
+              "updatedAt": "2026-11-30T13:04:16Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOKiDYo88AAAABbGo2LQ",
+          "commit": {
+            "abbreviatedOid": "454e626"
+          },
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-30T14:21:07Z",
+          "updatedAt": "2026-11-30T14:21:07Z",
+          "comments": [
+            {
+              "originalPosition": 13,
+              "body": "You are right:\n\n```suggestion\nThe representation of inactive or standby software images within the\n```",
+              "createdAt": "2026-11-30T14:21:07Z",
+              "updatedAt": "2026-11-30T14:21:46Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
