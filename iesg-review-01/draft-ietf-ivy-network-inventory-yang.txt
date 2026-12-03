@@ -229,7 +229,7 @@ Table of Contents
 
    *  XXXX --> the assigned RFC number for this I-D
 
-   *  2026-11-18 --> the actual date of the publication of this document
+   *  2026-12-03 --> the actual date of the publication of this document
 
 2.  Terminology and Notations
 
@@ -809,7 +809,7 @@ Table of Contents
 
 4.  YANG Data Model for Network Inventory
 
-   <CODE BEGINS> file "ietf-network-inventory@2026-11-18.yang"
+   <CODE BEGINS> file "ietf-network-inventory@2026-12-03.yang"
    module ietf-network-inventory {
      yang-version 1.1;
      namespace "urn:ietf:params:xml:ns:yang:ietf-network-inventory";
@@ -850,7 +850,10 @@ Table of Contents
                   <fabio.peruzzini@fibercop.com>
 
         Editor:   Phil Bedard
-                  <phbedard@cisco.com>";
+                  <phbedard@cisco.com>
+
+        Editor:   Italo Busi
+                  <italo.busi@huawei.com>";
      description
        "This module defines a base model for retrieving network
         inventory.
@@ -878,7 +881,7 @@ Table of Contents
         described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
         they appear in all capitals, as shown here.";
 
-     revision 2026-11-30 {
+     revision 2026-12-03 {
        description
          "Initial version";
        reference
