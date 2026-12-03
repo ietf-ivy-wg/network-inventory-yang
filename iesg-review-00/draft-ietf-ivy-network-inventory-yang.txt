@@ -5,7 +5,7 @@
 IVY Working Group                                                  C. Yu
 Internet-Draft                                       Huawei Technologies
 Intended status: Standards Track                              S. Belotti
-Expires: 23 May 2027                                               Nokia
+Expires: 6 June 2027                                               Nokia
                                                           J.-F. Bouquier
                                                                 Vodafone
                                                             F. Peruzzini
@@ -14,7 +14,7 @@ Expires: 23 May 2027                                               Nokia
                                                                    Cisco
                                                                  I. Busi
                                                      Huawei Technologies
-                                                        19 November 2026
+                                                         3 December 2026
 
 
               A Base YANG Data Model for Network Inventory
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -689,12 +689,15 @@ Table of Contents
    binary image which can be run on a system with lifecycle state (e.g.,
    running, inactive/standby).
 
-   The term "running" in this document refers to the software images
-   that the controller has discovered as running in the network element
-   or component as explained in Section 5.  How a controller discovers
-   and keeps synchronized running software information as well as how it
-   manages transient state (e.g., reboot or loss of connectivity with
-   the network element) are outside the scope of this document.
+   In this context, the term "running" refers to the lifecycle state (as
+   opposed to per-instruction execution state) of a software image that
+   has been loaded and started on the network element or component (as
+   opposed to software images stored in an inactive/standby lifecycle
+   state), as discovered by the controller (see Section 5).  How a
+   controller discovers and keeps synchronized running software
+   information as well as how it manages transient state (e.g., reboot
+   or loss of connectivity with the network element) are outside the
+   scope of this document.
 
    The data model supports scenarios where multiple software images can
    be running within the entity.  For example, one Operating System and
@@ -706,7 +709,7 @@ Table of Contents
    For each software image running on the entity, the name and version
    information are provided.
 
-   The representation of inactive or standby software modules within the
+   The representation of inactive or standby software images within the
    network inventory is outside the scope of this document and it can be
    addressed by augmenting the base inventory model, such as the
    extension defined in [I-D.ietf-ivy-network-inventory-software].
@@ -875,7 +878,7 @@ Table of Contents
         described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
         they appear in all capitals, as shown here.";
 
-     revision 2026-11-18 {
+     revision 2026-11-30 {
        description
          "Initial version";
        reference
@@ -1017,31 +1020,31 @@ Table of Contents
        list software-rev {
          key "name";
          description
-           "The list of the software modules representing the running
+           "The list of the software images representing the running
             software images within the entity (e.g., component).";
          leaf name {
            type string;
            description
-             "The vendor-specific name of the software module.";
+             "The vendor-specific name of the software image.";
          }
          leaf revision {
            type string;
            description
              "The vendor-specific revision string of the software
-              module when not implicitly defined as part of the name of
-              the software module.";
+              image when not implicitly defined as part of the name of
+              the software image.";
          }
          list patch {
            key "revision";
            description
              "The list of the running software patches for the software
-              module.";
+              image.";
            leaf revision {
              type string;
              description
                "The vendor-specific revision string of the software
                 patch when not implicitly defined as part of the name or
-                revision of the software module.";
+                revision of the software image.";
            }
          }
        }
@@ -1460,12 +1463,13 @@ Table of Contents
 
       This subtree reports the inventory information for all the network
       elements and their hardware components deployed within the network
-      as well as of the software images being discovered as running on
-      these network elements and components.  Unauthorized access to
-      this subtree can disclose this information.  A malicious attacker
-      can use this information to perform targeted attacks against
-      network elements, hardware components or software images with
-      known vulnerabilities.
+      (such as manufacturer names, product names, part numbers, and
+      hardware revisions) as well as the running software images
+      (including their names, revisions, and applied patches).
+      Unauthorized access to this subtree can disclose these product and
+      version details, allowing a malicious attacker to perform targeted
+      attacks against network elements, hardware components, or software
+      images with known vulnerabilities.
 
       In large networks, the massive volume of reported data can cause
       scalability issues, as reported in Appendix C.  A malicious
