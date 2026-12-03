@@ -588,12 +588,12 @@ When this model is used, the source of truth for the inventory data in the scope
 
 Deployments of the data model defined in this document in large-scale
 networks can generate substantial data payloads during full
-inventory retrievals.  To prevent these large transfers from
+inventory retrievals.
+To prevent these large transfers from
 causing network congestion or adversely impacting critical
-operational traffic, the underlying transport sessions SHOULD be
-managed carefully.
+operational traffic, congestion management of the underlying transport sessions is needed.
 
-Operators should ensure that the transport method chosen for
+Operators can ensure that the transport method chosen for
 retrieval either utilizes native congestion control mechanisms,
 operates over network paths with pre-provisioned capacity, or
 implements rate-limiting mechanisms (such as circuit breakers)
