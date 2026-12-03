@@ -691,7 +691,7 @@ The OpenConfig platform data model, defined by the "openconfig-platform" and "op
 | removable                           | is-fru                                 |        |
 | oper-status                         |                                        | State data |
 | empty                               |                                        | If there is no other component that refers to a holder as a parent, it can be considered empty |
-| parent                              | parent                      |          | In OpenConfig, the "parent" data node is a "leaf" and not a "leaf-list" |
+| parent                              | parent                                 | In OpenConfig, the "parent" data node is a "leaf" and not a "leaf-list" |
 | redundant-role                      |                                        | Functional information, may be part of a future augmentation |
 | last-switchover-reason              |                                        | State data |
 | last-switchover-time                |                                        | State data |
