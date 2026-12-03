@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T13:16:42.129384+00:00",
+  "timestamp": "2026-12-03T22:58:59.678178+00:00",
   "repo": "ietf-ivy-wg/network-inventory-yang",
   "labels": [
     {
@@ -109,9 +109,9 @@
       "color": "0e8a16"
     },
     {
-      "name": "wait-PR-merge",
-      "description": "",
-      "color": "c2e0c6"
+      "name": "wait-PR:auto-close",
+      "description": "The issue is pending the merge of the associated PR before being automatically closed.",
+      "color": "0e8a16"
     },
     {
       "name": "wait-issue",
@@ -119,9 +119,9 @@
       "color": "c2e0c6"
     },
     {
-      "name": "wait-PR-text",
-      "description": "",
-      "color": "fef2c0"
+      "name": "wait-PR:follow-up",
+      "description": "The issue is pending the merge of the associated PR before further actions can be taken",
+      "color": "FBCA04"
     }
   ],
   "issues": [
@@ -5563,20 +5563,19 @@
       "id": "I_kwDOKiDYo88AAAABVZlK4g",
       "title": "Telechat Rtgdir review of draft-ietf-ivy-network-inventory-yang-20",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/170",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "Document: draft-ietf-ivy-network-inventory-yang\nTitle: A Base YANG Data Model for Network Inventory\nReviewer: Linda Dunbar\nReview result: Has Nits\n\nThe document is generally clear and the approach of separating a generic\nnetwork-wide inventory model from technology-specific augmentations seems\nreasonable.\n\nHere is one minor issue with the document:\n\nIn a hierarchical-controller deployment, a higher-level controller may combine\ninventories learned from multiple lower-level controllers. Since ne-id is\nassigned by the server and is the key of the network-element list, I assume\nthat the higher-level controller, acting as the server for the combined\ninventory, is responsible for ensuring that ne-id values are unique within the\ninventory it exposes. A short clarification to this effect could be helpful.\n\nBest Regards,\n\nLinda Dunbar\n\n---\n\nSee: https://datatracker.ietf.org/doc/review-ietf-ivy-network-inventory-yang-20-rtgdir-telechat-dunbar-2026-10-01/",
       "createdAt": "2026-10-06T15:29:46Z",
-      "updatedAt": "2026-11-18T02:03:49Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:51:57Z",
+      "closedAt": "2026-12-03T14:51:57Z",
       "comments": [
         {
           "author": "italobusi",
@@ -5605,6 +5604,13 @@
           "body": "> - [x]  Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/lsXaHzBnH-W73tqQroP9P6AIfx0/\n\n> - [x]  Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T02:03:15Z",
           "updatedAt": "2026-11-18T02:03:15Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/hekTS4ymVCg3HYRY9lanKwxTN_8/",
+          "createdAt": "2026-12-03T14:51:57Z",
+          "updatedAt": "2026-12-03T14:51:57Z"
         }
       ]
     },
@@ -5613,20 +5619,19 @@
       "id": "I_kwDOKiDYo88AAAABVZmi4w",
       "title": "Telechat Intdir review of draft-ietf-ivy-network-inventory-yang-19",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/171",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "Document: draft-ietf-ivy-network-inventory-yang\nTitle: A Base YANG Data Model for Network Inventory\nReviewer: Haoyu Song\nReview result: Ready with Nits\n\nI am an assigned INT directorate reviewer for\ndraft-ietf-ivy-network-inventory-yang-19. These comments were written primarily\nfor the benefit of the Internet Area Directors. Document editors and\nshepherd(s) should treat these comments just like they would treat comments\nfrom any other IETF contributors and resolve them along with any other Last\nCall comments that have been received. For more details on the INT Directorate,\nsee https://datatracker.ietf.org/group/intdir/about/\n\nThis document defines a base YANG data model for reporting network inventory\nacross a network domain. The data model is application- and technology-\nagnostic. The model is a read-only network model intended for northbound\ncontroller-to-OSS or controller-to-controller interfaces. It offers a\nnetwork-wide view of discovered physical network elements and their\nhardware/software components. The document has limited Internet Area impact.\nThe comments below list a few potential issues and some nits I noticed during\nthe review.\n\nMy review conclusion is: Ready with Minor Issues / Nits\n\n------------------------------------------------\nPotential issues that SHOULD be addressed.\n-----------------------------------------------\n\n1. Possible identity name mismatch? Section 3 says the document defines the\n\"physical-network-element\" identity and a \"non-hardware\" identity. In Section\n5, the module defines \"ne-physical\" and \"non-hardware-component-class\". Please\nalign the names for consistency.\n\n2. mfg-date type uses yang:date-and-time.  Time of day is meaningless for\nmanufacturing date. Is yang:date a more proper type?\n\n3. Possible errors in the Appendix E.1 JSON.\n   - transceiver-module-2-1: description says \"first stack port of the first switch\"; it should be the second switch.\n   - transceiver-module-2-2: same issue. description should be the second switch.\n\n4. Appendix A, Table 2 mappings.\n   - \"location -> location\": the base module has no location node; it is defined in I-D.ietf-ivy-network-inventory-location. Please say so in the Remark column.\n   - \"id -> uuid\": the OpenConfig \"id\" is a vendor/device identifier, not necessarily a UUID. Mapping it to uuid seems wrong.\n   - \"subcomponents\" has an empty Remark. Presumably it maps to the inverse of \"parent\"; please state that if so.\n\n-------------------------------------------\nNits\n-------------------------------------------\n\n- Section 2.4: \"Table 1 list\" -> \"Table 1 lists\".\n- Section 3.3: the attribute list omits uri, parent, parent-rel-pos, and is-main, which are in the tree/module.\n- Section 3.3.1: \"This model, likewise [RFC8348],\" -> \"This model, like [RFC8348],\".\n- Section 5, revision reference and ne-type reference: \"A YANG Data Model for Network Inventory\" vs. the document title \"A Base YANG  Data Model for Network Inventory\".\n- Section 5, contact: Peruzzini's address (telecomitalia.it) and Belotti's address ([nokia.com](http://nokia.com/)) differ from the Authors' Addresses ([fibercop.com](http://fibercop.com/), [gmail.com](http://gmail.com/)) - Section 5, name description: \"The The network operator\".\n- Section 5, is-main description: \"which can can take\".\n- Section 6: \"reports what it is actually installed\" -> \"reports what is actually installed\".\n- Appendix B: \"an hardware\" -> \"a hardware\"; \"capabable\" ->  \"capable\".\n- Appendix C: \"documento\" ->\"document\".\n- Appendix E: \"Figure 7 describe\" -> \"Figure 7 describes\".\n- Appendix F: \"cannot take any non-field replaceable modules other than pluggable ports\" is hard to parse.  Do you mean field-replaceable modules? \n- Acknowledgments: \"YANG Doctor eview\" -> \"review\"; \"Valery Smyslov, Samier Barguil, and for their\" a name is missing after \"and\"?\n\n---\n\nSee: https://datatracker.ietf.org/doc/review-ietf-ivy-network-inventory-yang-19-intdir-telechat-song-2026-09-30/",
       "createdAt": "2026-10-06T15:31:18Z",
-      "updatedAt": "2026-11-18T02:03:37Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:52:59Z",
+      "closedAt": "2026-12-03T14:52:59Z",
       "comments": [
         {
           "author": "italobusi",
@@ -5662,6 +5667,13 @@
           "body": "> - [x]  Reply with proposed comments resolution\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/Q0WkXCLBGcvfrBFQdMYeZvxivUM/\n\n> - [x]  Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T01:45:22Z",
           "updatedAt": "2026-11-18T02:03:37Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/iP69h17nOzR91qmFDWtirrf-gLM/",
+          "createdAt": "2026-12-03T14:52:59Z",
+          "updatedAt": "2026-12-03T14:52:59Z"
         }
       ]
     },
@@ -5718,20 +5730,19 @@
       "id": "I_kwDOKiDYo88AAAABVZtMUw",
       "title": "Roman Danyliw's No Objection on draft-ietf-ivy-network-inventory-yang-20: (with COMMENT)",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/174",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "----------------------------------------------------------------------\nCOMMENT:\n----------------------------------------------------------------------\n\nThank you to Elwyn Davies for the GENART review.\n\n** software-rev\n\nGiven the diverse choices in SBOM formats and the focus on software supply\nchain security, consider if richer format than name, revision and patch would\nbe helpful.\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/HtXTvEhVGhEYuFrb4FwvtPfW2FM/",
       "createdAt": "2026-10-06T15:38:41Z",
-      "updatedAt": "2026-11-19T02:18:55Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:56:14Z",
+      "closedAt": "2026-12-03T14:56:14Z",
       "comments": [
         {
           "author": "italobusi",
@@ -5753,6 +5764,13 @@
           "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/mCpxMTXEcCsdL-KlsoyddyVosKY/\n\n- [x] Propose text update in PR #187 \n",
           "createdAt": "2026-11-04T11:32:30Z",
           "updatedAt": "2026-11-19T02:11:09Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/8HOphNn26KLxavnRX5jPsONe0Cw/",
+          "createdAt": "2026-12-03T14:56:14Z",
+          "updatedAt": "2026-12-03T14:56:14Z"
         }
       ]
     },
@@ -5761,20 +5779,19 @@
       "id": "I_kwDOKiDYo88AAAABVaAt9w",
       "title": "Deb Cooley's No Objection on draft-ietf-ivy-network-inventory-yang-20: (with COMMENT)",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/175",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "----------------------------------------------------------------------\nCOMMENT:\n----------------------------------------------------------------------\n\n\nThanks to Valery Smyslov for their secdir review.\n\nSection 3.2, para 2, sentence 2:  It is unusual to use the term being defined\n'running' in the definition.  Perhaps the word 'executing' might be an option?\nOr is the intent to define the difference between software images and software\nmodules?\n\nSection 3.4:  Is this an update to RFC 8348?  If so, that should be stated up\nfront.  It would not be shocking for an RFC published 8 years ago to benefit\nfrom an update.\n\nSection 3.4.2, last para:  Does 'name' really mean 'component name'?  Or is\nthere another form of 'name'?  The fact that there are components and\ncomponent-id as two distinct entities is confusing (to me, anyway).\n\nSection 7, bullet 1:  The example that comes to my mind with respect to\nsensitive information is version/patch level for hw/sw running on a network.\nThis isn't stated directly, but I assume that is what is reported in that\nsubtree.\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/XnvQdxWmc0OuWVrYylu-3dAh2P4/",
       "createdAt": "2026-10-06T16:01:23Z",
-      "updatedAt": "2026-11-18T02:12:35Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:55:47Z",
+      "closedAt": "2026-12-03T14:55:47Z",
       "comments": [
         {
           "author": "italobusi",
@@ -5803,6 +5820,13 @@
           "body": "> - [x] Reply with proposed comments resolution\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/gypDjR6ZEodQjD5AvtFTGzqtEI8/\n\n> - [x] Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T02:12:27Z",
           "updatedAt": "2026-11-18T02:12:27Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/u5SIPA7s2WHf_m0ubwlsq85TjKw/",
+          "createdAt": "2026-12-03T14:55:47Z",
+          "updatedAt": "2026-12-03T14:55:47Z"
         }
       ]
     },
@@ -5811,20 +5835,19 @@
       "id": "I_kwDOKiDYo88AAAABVaLXpw",
       "title": "Ketan Talaulikar's No Objection on draft-ietf-ivy-network-inventory-yang-20: (with COMMENT)",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/176",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "----------------------------------------------------------------------\nCOMMENT:\n----------------------------------------------------------------------\n\nThanks to the authors and the WG for their work on this document.\n\nPlease find below some comments, questions and suggestions on this document\ninline in the idnits output of v20 of this document. The end of the review is\nmarked by the tag <EoRv20>.\n\nI've not been following or familiar with this work, so please correct me if\nI am wrong.\n\n\n251\t   The following terms are defined in the description statements of the\n252\t   corresponding YANG identities, defined in [IANA_HW_YANG], and are not\n253\t   redefined here:\n\n<nit> Section 2.2 says \"power supply\" and \"storage device\" but the\niana-hardware identities are \"power-supply\" and \"storage-drive\".\n\n\n374\t   Physical network elements are usually devices such as hosts,\n375\t   gateways, terminal servers, and the like, which have management\n376\t   agents responsible for performing the network management functions\n377\t   requested by the network management stations ([RFC1157]).\n\n<minor> RFC 1157 is Historic; perhaps cite something current ?\n\n379\t   The \"ne-type\" is defined as a YANG identity to describe the type of\n380\t   the network element.  This document defines only the \"physical-\n381\t   network-element\" identity.\n\n<major> The module defines \"ne-physical\", not \"physical-network-element\".\nSimilarly, in the same section, it defines \"non-hardware-component-class\",\nnot \"non-hardware\". Also RFC 8348 carries no \"rack\", \"sub-slot\" or \"board\"\nat all, and no \"slot\" identity \u2014 a slot there seems to be modelled as\n\"ianahw:container\" and a board or card as \"ianahw:module\"?\n\n\n785\t     description\n786\t       \"This module defines a base model for retrieving network\n787\t        inventory.\n\n789\t        Copyright (c) 2026 IETF Trust and the persons\n790\t        identified as authors of the code.  All rights reserved.\n\n792\t        Redistribution and use in source and binary forms, with or\n793\t        without modification, is permitted pursuant to, and subject\n794\t        to the license terms contained in, the Revised BSD License\n795\t        set forth in Section 4.c of the IETF Trust's Legal Provisions\n796\t        Relating to IETF Documents\n797\t        (https://trustee.ietf.org/license-info).\n\n799\t        This version of this YANG module is part of RFC XXXX; see\n800\t        the RFC itself for full legal notices.\n\n802\t        The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL\n803\t        NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',\n804\t        'MAY', and 'OPTIONAL' in this document are to be interpreted as\n805\t        described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,\n806\t        they appear in all capitals, as shown here.\";\n\n<minor> RFC 9907 Section 4.8 asks every published module's description to\ncarry a pointer to the registry group where its revisions can be found, and\nthe module description does not have one. Suggest adding to the description:\n\n   All revisions of IETF and IANA published modules can be found at\n   the \"YANG Parameters\" registry group:\n   <https://www.iana.org/assignments/yang-parameters>.\n\n811\t       reference\n812\t         \"RFC XXXX: A YANG Data Model for Network Inventory.\";\n\n<nit> The revision and ne-type reference statements cite \"A YANG Data Model\nfor Network Inventory\"; the document's title has \"Base\" in it.\n\n1061\t       leaf part-number {\n1062\t         type string;\n1063\t         description\n1064\t           \"The vendor-specific part number of the component\n1065\t            type. It is expected that vendors assign unique part\n1066\t            numbers to different component types within the\n1067\t            scope of the vendor.\";\n1068\t       }\n1069\t       leaf serial-number {\n1070\t         type string;\n1071\t         description\n1072\t           \"The vendor-specific serial number of the component instance.\n\n1074\t            It is expected that vendors assign unique serial numbers to\n1075\t            different component instances within the scope of the\n1076\t            'part-number'.\";\n1077\t       }\n\n<minor> \"part-number\" and \"serial-number\" carry no reference?\n\n1136\t           leaf ne-id {\n1137\t             type string;\n1138\t             description\n1139\t               \"An identifier that uniquely identifies the NE in\n1140\t                a network.\";\n1141\t           }\n\n<minor> Section 3.2 says the ne-id is assigned by the server, and that it\nshould be assigned so that the same network element keeps the same identifier\neven across disconnection; Section 3.1 says the uuid is assigned by the\nserver. The module descriptions for those two nodes carry neither point.\n\n1271\t   are also allowed.  In case some information is not provided by the\n1272\t   device, the network controller SHALL omit this information unless\n1273\t   this information is known by other sources of information (e.g.,\n1274\t   through local configuration within the network controller).\n\n<major> This is a normative requirement on an implementation sits oddly in\nOperational Considerations. Suggest moving the sentence into Section 3.\n\n\n1361\t   IANA is requested to register the following URI in the \"ns\" registry\n1362\t   within the \"IETF XML Registry\" group [RFC3688]:\n\n1364\t      URI: urn:ietf:params:xml:ns:yang:ietf-network-inventory\n1365\t      Registrant Contact: The IESG\n1366\t      XML: N/A; the requested URI is an XML namespace.\n\n1368\t   IANA is requested to register the following YANG module in the \"YANG\n1369\t   Module Names\" registry [RFC6020] within the \"YANG Parameters\"\n1370\t   registry group.\n\n<minor> RFC 6020 is listed as normative and RFC 3688 as informative. Suggest\nclassifying the two the same way, whichever way is more accurate.\n\n\n<EoRv20>\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/WD_aF0TvYzRgRrowejwZyTknN1M/",
       "createdAt": "2026-10-06T16:13:42Z",
-      "updatedAt": "2026-11-18T02:43:26Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:53:37Z",
+      "closedAt": "2026-12-03T14:53:37Z",
       "comments": [
         {
           "author": "italobusi",
@@ -5853,6 +5876,13 @@
           "body": "> - [x] Pending resolution of sub-issue [References for \"part-number\" and \"serial-number\"\u00a0#183](https://github.com/ietf-ivy-wg/network-inventory-yang/issues/183): reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/1F_Zqqg6jFFEeUNrOlIJcBcaoic/\n\n> - [x] Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T02:43:12Z",
           "updatedAt": "2026-11-18T02:43:12Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/e5_U2FKkKkljUNF2Fww2Ry1UmWg/",
+          "createdAt": "2026-12-03T14:53:37Z",
+          "updatedAt": "2026-12-03T14:53:37Z"
         }
       ]
     },
@@ -5868,12 +5898,11 @@
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "----------------------------------------------------------------------\nCOMMENT:\n----------------------------------------------------------------------\n\nThank you for this specification, I do not see any transport-protocol related\nconcerns with the data model.\n\nHowever, I do have a query relating to the size of the data model that is\ntransferred: \"Large\" objects require a transport method that either uses\npre-provisioned capacity, a method that includes either rate-limiting (possibly\nby defining a circuit breaker) or uses a transport with congestion control.\n\nI expect a short note to be useful within the operational considerations\n(because I imagine the data volume can be large), but I also expect that\nanother document is the correct place to address such requirements.\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/XjcPrR8B9Qg6fPDg0HD1hQSYOWs/",
       "createdAt": "2026-10-06T16:16:04Z",
-      "updatedAt": "2026-11-18T23:36:42Z",
+      "updatedAt": "2026-12-03T14:58:14Z",
       "closedAt": null,
       "comments": [
         {
@@ -5896,6 +5925,20 @@
           "body": "> - [x] Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/iPMKmrqsXKma9Esfr5LxQhgZwqo/\n\n> - [x] Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T15:17:07Z",
           "updatedAt": "2026-11-18T15:17:07Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/Ej_1DzSkSQ4rJFeaA5NHnVfxu8I/",
+          "createdAt": "2026-12-03T14:57:30Z",
+          "updatedAt": "2026-12-03T14:57:30Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": ">> 6.1.  Transport Performance Considerations\n>>\n>>     Deployments of the data model defined in this document in large-\n>>     scale networks can generate substantial data payloads during full\n>>     inventory retrievals.  To prevent these large transfers from\n>>     causing network congestion or adversely impacting critical\n>>     operational traffic, the underlying transport sessions SHOULD be\n>>     managed carefully.\nI think the intent may be very good, but I am unaware of operators being \nintentionally reckless, and therefore I think using the word /carefully/ \nis only really a consideration, which seems not quite enough. I think it \nis OK to use recommend one method (aka SHOULD), - if you like - but I \nsuggest that it is required to choose one of the three outlined below:\n>>\n>>     Operators should\nso, is the above a MUST, if not - why not, and what other measures would \nbe needed?\n>> ensure that the transport method chosen for\n>>     retrieval either utilizes native congestion control mechanisms,\n>>     operates over network paths with pre-provisioned capacity, or\n>>     implements rate-limiting mechanisms (such as circuit breakers)\n>>     to safely throttle large-volume data transfers.\n>>\n>> Would the proposed change address your comment?\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/fDZPg5qhqaFFlPgpfkjVBfaRuxQ/",
+          "createdAt": "2026-12-03T14:58:14Z",
+          "updatedAt": "2026-12-03T14:58:14Z"
         }
       ]
     },
@@ -5904,20 +5947,19 @@
       "id": "I_kwDOKiDYo88AAAABVaOXUQ",
       "title": "Mohamed Boucadair's Yes on draft-ietf-ivy-network-inventory-yang-20: (with COMMENT)",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/178",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "Hi Chaode, Sergio, Jean-Francois, Fabio, and Phil,\n\nThank you for the effort put into this specification.\n\nI reviewed the document in the past, so I only have few comments:\n\n# Remove the NMDA statement as the guidance was reverted in RFC9907\n\n# Consider calling out appendices A/B/C in the main text to explain why these\nare provided. Not sure the terminology appendix brings much, btw.\n\n# Cyclic references\n\nThe following text in Section 3 points to Section 3! Consider adding a\nsubsection for the preamble and refer explicitly to it:\n\nCURRENT:\n\nne-type:\nThe type of network element (e.g., physical network element). See Section 3 for\nthe definition of NE types. .. class: The type of component (e.g., chassis,\nmodule, port). See Section 3 for the definition of component types.\n\n# The following is misleading as we are not replacing 8348 but leveraging it.\nPlease reword.\n\nCURRENT:\n3.4. Changes Since RFC 8348\n\n# For convenience, you may find some more edits/nits at\nhttps://github.com/ietf-ivy-wg/network-inventory-yang/pull/169\n\nCheers,\nMed\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/0L3AL2SkUY-4UizWc6aSwNsoM7I/",
       "createdAt": "2026-10-06T16:17:19Z",
-      "updatedAt": "2026-11-18T23:36:21Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:55:18Z",
+      "closedAt": "2026-12-03T14:54:40Z",
       "comments": [
         {
           "author": "italobusi",
@@ -5953,6 +5995,13 @@
           "body": "> - [x] Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/7T96tFGMSoW4k3uU1k9lGTzRUVI/\n\n> - [x] Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T16:09:55Z",
           "updatedAt": "2026-11-18T16:09:55Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/oYbMqe2dggJZUpUWUbMDznZ9FiA/",
+          "createdAt": "2026-12-03T14:54:40Z",
+          "updatedAt": "2026-12-03T14:54:40Z"
         }
       ]
     },
@@ -5961,19 +6010,20 @@
       "id": "I_kwDOKiDYo88AAAABVvnDIw",
       "title": "Data type for mfg-date",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/179",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1"
+        "priority-1",
+        "wait-PR:auto-close"
       ],
       "body": "> * mfg-date type uses yang:date-and-time.  Time of day is meaningless for\n>   manufacturing date. Is yang:date a more proper type?\n\n _Originally posted by @italobusi in [#171](https://github.com/ietf-ivy-wg/network-inventory-yang/issues/171)_",
       "createdAt": "2026-10-08T01:07:54Z",
-      "updatedAt": "2026-11-18T01:46:15Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T09:55:53Z",
+      "closedAt": "2026-12-03T09:55:52Z",
       "comments": [
         {
           "author": "italobusi",
@@ -6024,20 +6074,19 @@
       "id": "I_kwDOKiDYo88AAAABV57Jaw",
       "title": "\u00c9ric Vyncke's No Objection on draft-ietf-ivy-network-inventory-yang-20: (with COMMENT)",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/180",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "Thanks for the work done in this document (and using nice SVG graphics).\n\nOther thanks to Haoyu Song, the INT-directorate reviewer (at my request),\nplease consider and reply to the review posted at:\nhttps://datatracker.ietf.org/doc/review-ietf-ivy-network-inventory-yang-19-intdir-telechat-song-2026-09-30/\n\nThe document seems to be only about \"physical\" components, not about virtual or\n\"cloud instance\" and the latter are also important, IMHO, to network operations\n(e.g., licensing cost, power up/down, ...). If the model is limited to physical\nelements, then let's be clear in the title and in the abstract.\n\nSome other comments:\n\n### Section 2.2\n\nIs a Wi-Fi interface to be considered as a port ? The description seems to talk\nmainly about physical ports.\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/ECilrzLBF9HYphydR49E9kjRaCA/",
       "createdAt": "2026-10-08T16:02:16Z",
-      "updatedAt": "2026-11-18T23:35:55Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:55:07Z",
+      "closedAt": "2026-12-03T14:55:07Z",
       "comments": [
         {
           "author": "italobusi",
@@ -6059,6 +6108,13 @@
           "body": "> - [x] Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/OttEtWaGhzUKS4zZTiUR22aQfvY/\n\n> - [x] Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T23:35:43Z",
           "updatedAt": "2026-11-18T23:35:43Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/S7ouywRd1ITIt6hfxORtUCGAEoo/",
+          "createdAt": "2026-12-03T14:55:07Z",
+          "updatedAt": "2026-12-03T14:55:07Z"
         }
       ]
     },
@@ -6102,20 +6158,19 @@
       "id": "I_kwDOKiDYo88AAAABV6UA9Q",
       "title": "Mike Bishop's No Objection on draft-ietf-ivy-network-inventory-yang-20: (with COMMENT)",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/182",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "# IESG review of draft-ietf-ivy-network-inventory-yang-20\n\nCC @MikeBishop\n\n## Comments\n\n### Section 3.2, paragraph 3\n```\n        The ne-id should be assigned such that the same network element\n```\nSHOULD?\n\n### Section 3.3.1, paragraph 4\n\nThis shows slots and boards as peers, but the examples differ. Which is\ncorrect? If both are valid configurations, consider putting an example of each.\n\n### Section 3.4.3, paragraph 0\n\nWhy is parent not also listed as a difference? The change from leaf to\nleaf-list is potentially incompatible.\n\n### Section 5, paragraph 21\n```\n             \"The name of the entity (e.g., component), as specified by a\n              network operator, that provides a non-volatile 'handle' for\n              the entity. The network operator can specify a different\n```\nThe \"non-volatile handle\" description is used for the `alias` in RFC 8348. Is\nthe difference deliberate?\n\n### Section 5, paragraph 28\n```\n           type yang:date-and-time;\n           description\n             \"The date of manufacturing of the component.\";\n```\nWhy `date-and-time` rather than `date`? The description only indicates the date,\nnot the time.\n\n### Section 5, paragraph 33\n```\n                 leaf parent-rel-pos {\n                   when 'count(../parent) < 2' {\n```\nThe scenario RFC 8348 describes, where a component consumes multiple slots,\ndoesn't mean it no longer has a position relative to its siblings. Three\ndual-slot components across six slots, for example. How is that expressed with\nthis restriction?\n\n### \"Appendix C.\", paragraph 4\n```\n     resources in large scale networks.  This scalability limitation is\n     caused by the limited transmission capabilities of HTTP protocol.\n     This scalability limitation should be solved at protocol level rather\n     than data model level.\n```\nReally? What's the transmission capability limitation you're hitting?\n\n### \"Appendix F.\", paragraph 2\n```\n     system.  A non-modular network element does not have any slots to\n     take cards so it cannot take any non-field replaceable modules other\n```\nThis seems backwards. If it had slots, it *could* take field-replaceable\nmodules; if it lacks them, it can't take field-replaceable ones.\n\n## Nits\n\nAll comments below are about very minor potential issues that you may choose to\naddress in some way - or ignore - as you see fit. Some were flagged by\nautomated tools (via https://github.com/larseggert/ietf-reviewtool), so there\nwill likely be some false positives. There is no need to let me know what you\ndid with these suggestions.\n\n### Typos\n\n#### Section 2.2, paragraph 34\n```\n-       Elsewhere, a card can be called board, module, circuit pack, etc..\n-                                                                        -\n```\n\n#### Section 2.4, paragraph 1\n```\n-    Table 1 list the prefixes of the modules that are used in this\n+    Table 1 lists the prefixes of the modules that are used in this\n+                +\n```\n\n#### Section 3.1, paragraph 4\n```\n-       by a network operator.  It could also be present on a GUI instead\n-                                                        ^\n-       as well as the name.\n+       by a network operator.  It could also be present in a GUI instead of\n+                                                        ^               +++\n+       or in addition to the name.\n```\n\n#### Section 3.3.1, paragraph 1\n```\n-    contains network-element, board and port.  This model, likewise\n-                                                               ----\n```\n\n#### Section 5, paragraph 13\n```\n-          \"Base identity for non hardware components (e.g., software\n-                                ^\n+          \"Base identity for non-hardware components (e.g., software\n+                                ^\n```\n\n#### Section 7, paragraph 6\n```\n   *  \"/nwi:network-elements\"\n```\nDo you mean `/nwi:network-inventory/nwi:network-elements`?\n\n#### \"E.1.\", paragraph 4\n```\n-                     first stack port of the first switch in the stack.\",\n-                                             --- ^\n+                     first stack port of the second switch in the stack.\",\n+                                              ^^^^^\n```\n```\n-                    second stack port of the first switch in the stack.\",\n-                                             --- ^\n+                    second stack port of the second switch in the stack.\",\n+                                              ^^^^^\n```\n\n#### \"Appendix F.\", paragraph 2\n```\n-    take cards so it cannot take any non-field replaceable modules other\n-                                              ^\n+    take cards so it cannot take any non-field-replaceable modules other\n+                                              ^\n```\n\n### Section 2.2, paragraph 21\n```\n     *  storage device\n```\nIANA_HW_YANG uses \"storage drive\".\n\n### Section 3, paragraph 6\n\n\"physical-network-element\" vs. \"ne-physical\"\n\n### Section 3, paragraph 10\n\n\"non-hardware\" vs. \"non-hardware-component-class\"\n\n### Section 3.1, paragraph 2\n\n\"designed\" rather than \"guaranteed\"?\n\n### Section 5, paragraph 6\n```\n          Editor:   Sergio Belotti\n                    <[sergio.belotti@nokia.com](mailto:sergio.belotti@nokia.com)>\n\n          Editor:   Jean-Francois Bouquier\n                    <[jeff.bouquier@vodafone.com](mailto:jeff.bouquier@vodafone.com)>\n\n          Editor:   Fabio Peruzzini\n                    <[fabio.peruzzini@telecomitalia.it](mailto:fabio.peruzzini@telecomitalia.it)>\n```\nTwo authors have different contact info between here and the Authors' Addresses.\nIs that intentional?\n\n### Section 7, paragraph 6\n\nDo you mean `/nwi:network-inventory/nwi:network-elements`?\n\n### Grammar/style\n\n#### Section 1, paragraph 1\n```\nd to expose that information in a consistent way. Network inventory manageme\n                             ^^^^^^^^^^^^^^^^^^^\n```\nConsider replacing this phrase with the adverb \"consistently\" to avoid\nwordiness.\n\n#### Section 3.3.1, paragraph 1\n```\nt or component as explained in section Section 6. The way used by the contro\n                               ^^^^^^^^^^^^^^^\n```\nPossible typo: you repeated a word.\n\n#### Section 3.3.1, paragraph 4\n```\nement, and, in the same way, one boot-loader, one firmware and one or more Fi\n                                 ^^^^^^^^^^^\n```\nThis word is normally spelled as one.\n\n## Notes\n\nThis review is in the [\"IETF Comments\" Markdown format][ICMF]. You can use the\n[`ietf-comments` tool][ICT] to automatically convert this review into\nindividual GitHub issues. Review generated by the [`ietf-reviewtool`][IRT].\n\n[ICMF]: https://github.com/mnot/ietf-comments/blob/main/format.md\n[ICT]: https://github.com/mnot/ietf-comments\n[IRT]: https://github.com/larseggert/ietf-reviewtool\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/NFArF-F76hnmn3w9z0Xx7hqXgV8/",
       "createdAt": "2026-10-08T16:31:28Z",
-      "updatedAt": "2026-11-18T23:56:52Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:54:15Z",
+      "closedAt": "2026-12-03T14:54:15Z",
       "comments": [
         {
           "author": "italobusi",
@@ -6151,6 +6206,13 @@
           "body": "> - [x]  Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/00ddynP5YQuTRWNjhYID-uidfr8/\n\n> - [x]  Propose text update in PR [Addressing IESG and IETF LC review comments\u00a0#187](https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187)",
           "createdAt": "2026-11-18T23:56:35Z",
           "updatedAt": "2026-11-18T23:56:35Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See: https://mailarchive.ietf.org/arch/msg/ivy/PsY0UEpk8Kprf22D6XYJkJycQyM/",
+          "createdAt": "2026-12-03T14:54:15Z",
+          "updatedAt": "2026-12-03T14:54:15Z"
         }
       ]
     },
@@ -6159,20 +6221,20 @@
       "id": "I_kwDOKiDYo88AAAABY4JxZQ",
       "title": "References for \"part-number\" and \"serial-number\"",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/183",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "nigel-r-davis"
       ],
       "labels": [
-        "wait",
-        "priority-1"
+        "priority-1",
+        "wait-PR:auto-close"
       ],
       "body": "> 1061 leaf part-number { \n> 1062 type string; \n> 1063 description \n> 1064 \"The vendor-specific part number of the component \n> 1065 type. It is expected that vendors assign unique part \n> 1066 numbers to different component types within the \n> 1067 scope of the vendor.\"; \n> 1068 } \n> 1069 leaf serial-number { \n> 1070 type string; \n> 1071 description \n> 1072 \"The vendor-specific serial number of the component instance.\n> \n> 1074 It is expected that vendors assign unique serial numbers to \n> 1075 different component instances within the scope of the \n> 1076 'part-number'.\"; \n> 1077 }\n> \n> \"part-number\" and \"serial-number\" carry no reference?\n> \n\n- [x] Look for some references\n",
       "createdAt": "2026-10-21T16:30:04Z",
-      "updatedAt": "2026-11-17T22:17:17Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T09:55:56Z",
+      "closedAt": "2026-12-03T09:55:56Z",
       "comments": [
         {
           "author": "nigel-r-davis",
@@ -6216,20 +6278,19 @@
       "id": "I_kwDOKiDYo88AAAABd9lx3Q",
       "title": "HTTP scalability limitations",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/189",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "wait",
         "priority-1"
       ],
       "body": "### \"Appendix C.\", paragraph 4\n```\n     resources in large scale networks.  This scalability limitation is\n     caused by the limited transmission capabilities of HTTP protocol.\n     This scalability limitation should be solved at protocol level rather\n     than data model level.\n```\nReally? What's the transmission capability limitation you're hitting?",
       "createdAt": "2026-11-10T11:16:10Z",
-      "updatedAt": "2026-11-17T01:53:45Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T09:45:53Z",
+      "closedAt": "2026-12-03T09:45:53Z",
       "comments": [
         {
           "author": "italobusi",
@@ -6244,6 +6305,13 @@
           "body": "**[2026-11-11 Network Inventory weekly call](https://github.com/ietf-ivy-wg/network-inventory-yang/wiki/minutes-2026-11-11)**\n\nAs reported in Appendix C, these scalability issues were discovered and discussed during integration. These issues have been solved by using other protocols, such as FTP which uses files to transmit data. Therefore, resolving these scalability issues should resolved at protocol level rather than at data model level.\n\nDefining these limitations and solutions to address them is outside the scope of this document.\n\nI am not an HTTP expert, but these are the issues I have got from Gemini, which confirms the issues discovered during integration of data from large networks:\n\n> The core limitations of the HTTP protocol in this scenario include:\n> \n> - **Monolithic Payload Overhead**: HTTP transmits data in discrete request/response messages. When synchronizing a full network inventory, the controller must pack the entire inventory state into a single, massive JSON or XML payload. Loading, serializing, transmitting, and parsing a multi-gigabyte text file over a standard HTTP stream easily leads to high latency, memory spikes, and timeout failures.\n> \n> - **High Verbosity and Textual Bloat**: Standard HTTP REST APIs (like RESTCONF) heavily rely on human-readable formats like JSON or XML. When multiplied across millions of nested inventory elements (chassis, slots, boards, sub-slots, ports, and transceivers), the textual representation creates massive payload bloat, consuming excessive network bandwidth compared to binary transport protocols.\n> \n> - **Head-of-Line Blocking (HTTP/1.1)**: If the controller relies on older HTTP/1.1 connections, a large inventory response will block the TCP socket. No other management commands or high-priority operational requests can pass through that connection until the entire massive inventory transfer finishes.\n> \n> - **Statelessness and Poor Delta Synchronization**: HTTP is inherently stateless. If a connection drops halfway through a massive inventory transfer due to a network glitch, the entire transaction fails. Standard HTTP does not inherently provide a way to safely resume the transmission from the exact dropped byte, forcing the controller to restart the entire heavy synchronization process from scratch.\n> \n> - **Lack of Optimized Dynamic Streaming**: Standard HTTP lacks native, bidirectional mechanisms optimized for streaming delta object updates out-of-the-box (unlike purpose-built protocols like gRPC/HTTP2, streaming WebSockets, or strict message queues). While HTTP long-polling or Server-Sent Events (SSE) exist, they add additional architecture layer complexity rather than resolving the core underlying transport volume issue.\n\n---\n\n- [x] Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB",
           "createdAt": "2026-11-11T16:33:49Z",
           "updatedAt": "2026-11-17T01:53:45Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> - [x] Reply with proposed comments resolution if there are no further comments from co-authors/contributors by Friday EOB\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/00ddynP5YQuTRWNjhYID-uidfr8/\n",
+          "createdAt": "2026-12-03T09:45:53Z",
+          "updatedAt": "2026-12-03T09:45:53Z"
         }
       ]
     },
@@ -6252,20 +6320,19 @@
       "id": "I_kwDOKiDYo88AAAABeGsfxQ",
       "title": "Comment from Bo on Software Components",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/issues/190",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
         "italobusi"
       ],
       "labels": [
-        "priority-1",
-        "wait-PR-merge"
+        "priority-1"
       ],
       "body": "Section 3.3.2 Software Components reference draft-ietf-ivy-network-inventory-software, but the wording is inconsistent with inventory software and with the IVY WG consensus.\n\nCurrent paragraphs:\n> The management of inactive/standby software modules and of the software upgrade or downgrade life-cycle\nare outside the scope of the base inventory model and can be addressed in other models which augment\nthe base inventory model such as the model defined in [I-D.ietf-ivy-network-inventory-software-04].\n>\n> The software components lifecycle (such as activation, deactivation, installation, storage, removal, etc.) \nis outside the scope of this document and defined in other documents\nsuch as [I-D.ietf-ivy-network-inventory-software-04].\n\nRecall the IVY WG consensus: the base inventory model and its current extensions focus only on RO operational status inventory.\nRW intent, planning, and lifecycle control operations are deferred to separate future IVY models.\n\ndraft-ietf-ivy-network-inventory-software-05 provides read-only inventory representation:\nit adds the `installed-software` list to record inactive/standby software state, plus installation-time / activation-time timestamps for network elements and components.\nIt does NOT define any control operations to install, activate, deactivate, remove, upgrade or downgrade software.\nThe current text incorrectly implies that the software extension covers lifecycle control actions.\nI propose replacing those two paragraphs with the text below.\nNew:\nThe representation of inactive or standby software modules within inventory status can be addressed by\naugmenting the base inventory model, such as the extension defined in [I-D.ietf-ivy-network-inventory-software].\n\nSoftware upgrade, downgrade, and all software lifecycle control operations (install, activate, deactivate, removal, etc.)\nare out of scope for the base inventory model. The lifecycle operations are reserved for future separate IVY models.\n\n---\n\nSee: https://mailarchive.ietf.org/arch/msg/ivy/1rul7meoYI6oeTh-sJt8ogVGzbI/",
       "createdAt": "2026-11-10T20:30:16Z",
-      "updatedAt": "2026-11-19T00:46:34Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:56:48Z",
+      "closedAt": "2026-12-03T14:56:48Z",
       "comments": [
         {
           "author": "italobusi",
@@ -6280,6 +6347,13 @@
           "body": "Thanks for addressing my comments.   I agree software lifecycle control belongs to software management, rather than inventory management",
           "createdAt": "2026-11-12T10:24:38Z",
           "updatedAt": "2026-11-12T10:24:38Z"
+        },
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "See PR #187 ",
+          "createdAt": "2026-12-03T14:56:48Z",
+          "updatedAt": "2026-12-03T14:56:48Z"
         }
       ]
     }
@@ -13288,24 +13362,26 @@
       "id": "PR_kwDOKiDYo88AAAABNHncvA",
       "title": "Addressing IESG and IETF LC review comments",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Addressing IESG and IETF LC review comments:\r\n- See issue #171 \r\n\r\nPending merge of PR #185 and #188\r\n",
       "createdAt": "2026-11-05T16:54:57Z",
-      "updatedAt": "2026-11-27T03:43:58Z",
+      "updatedAt": "2026-12-03T09:55:51Z",
       "baseRepository": "ietf-ivy-wg/network-inventory-yang",
       "baseRefName": "main",
       "baseRefOid": "20c919a1b09b3ea352c4369f3c95975f1b96c889",
       "headRepository": "ietf-ivy-wg/network-inventory-yang",
       "headRefName": "iesg-review-00",
-      "headRefOid": "c8a491d960b2da911389c40183d25146acd6fdbc",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "bcf44c409584f20a1ce90a612c8254c66ddd6efe",
+      "closedAt": "2026-12-03T09:55:51Z",
+      "mergedAt": "2026-12-03T09:55:51Z",
+      "mergedBy": "italobusi",
+      "mergeCommit": {
+        "oid": "e515950696e92fe669b89171c22661c76e0a64bc"
+      },
       "comments": [],
       "reviews": [
         {
@@ -13551,25 +13627,35 @@
       "id": "PR_kwDOKiDYo88AAAABS67ryQ",
       "title": "Addressed Deb Cooley's follow-up comments",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/pull/193",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Apologies for the delay, in line w/ [DC].  I did not sift through the\r\ngithub PR...\r\n\r\nDeb\r\n\r\n\r\nOn Mon, Nov 16, 2026 at 5:31\u202fPM Italo Busi <Italo.Busi@huawei.com> wrote:\r\n\r\n> Hi Deb,\r\n>\r\n> Thanks a lot for your review and comments\r\n>\r\n> Please find our feedbacks in line below, marked as \"[Authors]\"\r\n>\r\n> We are still working on the draft updates to address yours and other IESG\r\n> and Telechat review comments on github and we will let you know when the\r\n> updated I-D has been published\r\n>\r\n> In the meanwhile, if you wish, you can check the on-going work in github:\r\n>\r\n> https://github.com/ietf-ivy-wg/network-inventory-yang/pull/187\r\n>\r\n> Thanks, Italo (on behalf of co-authors/contributors)\r\n>\r\n> > -----Original Message-----\r\n> > From: Deb Cooley via Datatracker <noreply@ietf.org>\r\n> > Sent: domenica 4 ottobre 2026 06:59\r\n> > To: The IESG <iesg@ietf.org>\r\n> > Cc: [draft-ietf-ivy-network-inventory-yang@ietf.org](mailto:draft-ietf-ivy-network-inventory-yang@ietf.org); [ivy-chairs@ietf.org](mailto:ivy-chairs@ietf.org);\r\n> > [ivy@ietf.org](mailto:ivy@ietf.org); [manzoro.ietf@gmail.com](mailto:manzoro.ietf@gmail.com)\r\n> > Subject: [Ivy] Deb Cooley's No Objection on\r\n> draft-ietf-ivy-network-inventory-\r\n> > yang-20: (with COMMENT)\r\n> >\r\n> > Deb Cooley has entered the following ballot position for\r\n> > draft-ietf-ivy-network-inventory-yang-20: No Objection\r\n> >\r\n> > When responding, please keep the subject line intact and reply to all\r\n> email\r\n> > addresses included in the To and CC lines. (Feel free to cut this\r\n> introductory\r\n> > paragraph, however.)\r\n> >\r\n> >\r\n> > Please refer to\r\n> > https://www.ietf.org/about/groups/iesg/statements/handling-ballot-\r\n> > positions/\r\n> > for more information about how to handle DISCUSS and COMMENT positions.\r\n> >\r\n> >\r\n> > The document, along with other ballot positions, can be found here:\r\n> > https://datatracker.ietf.org/doc/draft-ietf-ivy-network-inventory-yang/\r\n> >\r\n> >\r\n> >\r\n> > ----------------------------------------------------------------------\r\n> > COMMENT:\r\n> > ----------------------------------------------------------------------\r\n> >\r\n> >\r\n> > Thanks to Valery Smyslov for their secdir review.\r\n> >\r\n> > Section 3.2, para 2, sentence 2:  It is unusual to use the term being\r\n> defined\r\n> > 'running' in the definition.  Perhaps the word 'executing' might be an\r\n> option?\r\n> > Or is the intent to define the difference between software images and\r\n> > software\r\n> > modules?\r\n> >\r\n>\r\n> [Authors]\r\n>\r\n> We will clarify that \"software image\" is a software binary image which can\r\n> be run on a system with lifecycle state (e.g., running, inactive/standby)\r\n> and use the term \"software image\" instead of \"software module\" for\r\n> consistency\r\n>\r\n> We would prefer to keep the term \"running\" that \"executing\" because\r\n> \"executing\" is a per-instruction state while \"running\" is a lifecycle state\r\n> for a software image.\r\n\r\n[\\Authors]\r\n>\r\n\r\n[DC]  apologies, this should have referenced 3.3.2:   I'm not arguing that\r\nthe word 'running' should not be used. I'm explaining that one can't define\r\n'running' by saying \" ...the controller has discovered as running in the\r\nnetwork element...\".  What does 'running' mean here?  (clearly not\r\nexecuting per your last response)\r\n\r\n>\r\n> > Section 3.4:  Is this an update to RFC 8348?  If so, that should be\r\n> stated up\r\n> > front.  It would not be shocking for an RFC published 8 years ago to\r\n> benefit\r\n> > from an update.\r\n> >\r\n>\r\n> [Authors]\r\n>\r\n> This document is not updating RFC 8348: it is just referencing it, trying\r\n> to align with and describing the cases where different design choices were\r\n> considered appropriate\r\n>\r\n> We have got a similar comment from Med and we will change the title of\r\n> section 3.4 to \"Differences from RFC 8348\"\r\n>\r\n> [\\Authors]\r\n>\r\n\r\n[DC] so you differ from RFC 8348 based on experience, but you are not\r\nupdating it.  That is interesting.  I'll leave that one to Mahesh.\r\n\r\n>\r\n> > Section 3.4.2, last para:  Does 'name' really mean 'component name'?  Or\r\n> is\r\n> > there another form of 'name'?  The fact that there are components and\r\n> > component-id as two distinct entities is confusing (to me, anyway).\r\n> >\r\n> [Authors]\r\n>\r\n> The 'name' and 'component-id' are two attributes of the component, What\r\n> about the following rephrasing:\r\n>\r\n> OLD\r\n>\r\n> \"Instead, the name is defined as an optional attribute and the\r\n> component-id is defined as the key for the component list (in alignment\r\n> with the approach followed for the network-element list).\"\r\n>\r\n> NEW\r\n>\r\n> \"Instead, the component name is defined as an optional attribute and the\r\n> component-id attribute is defined as the key for the component list (in\r\n> alignment with the approach followed for the network-element list).\"\r\n>\r\n> [\\Authors]\r\n>\r\n[DC]  better, TY\r\n\r\n>\r\n> > Section 7, bullet 1:  The example that comes to my mind with respect to\r\n> > sensitive information is version/patch level for hw/sw running on a\r\n> network.\r\n> > This isn't stated directly, but I assume that is what is reported in that\r\n> > subtree.\r\n> >\r\n>\r\n> [Authors] Correct: everything is defined under the '/nwi:network-elements'\r\n> subtree\r\n>\r\n[DC] consider making this more obvious.\r\n\r\n>\r\n> >\r\n> >\r\n> > _______________________________________________\r\n> > Ivy mailing list -- [ivy@ietf.org](mailto:ivy@ietf.org)\r\n> > To unsubscribe send an email to [ivy-leave@ietf.org](mailto:ivy-leave@ietf.org)\r\n>\r\n\r\n---\r\n\r\nSee: https://mailarchive.ietf.org/arch/msg/ivy/X3c3t8kcKur01HAuV7HBXMH82YI/\r\n\r\n---\r\n\r\nSee [I-D diff](https://author-tools.ietf.org/api/iddiff?url_1=https://ietf-ivy-wg.github.io/network-inventory-yang/iesg-review-00/draft-ietf-ivy-network-inventory-yang.txt&url_2=https://italobusi.github.io/network-inventory-yang/deb-follow-up/draft-ietf-ivy-network-inventory-yang.txt)",
       "createdAt": "2026-11-30T11:52:54Z",
-      "updatedAt": "2026-11-30T14:21:58Z",
+      "updatedAt": "2026-12-03T09:41:07Z",
       "baseRepository": "ietf-ivy-wg/network-inventory-yang",
       "baseRefName": "iesg-review-00",
       "baseRefOid": "c8a491d960b2da911389c40183d25146acd6fdbc",
       "headRepository": "italobusi/network-inventory-yang",
       "headRefName": "deb-follow-up",
-      "headRefOid": "75b833295ef5c1e4f8a380e193a4a5b644a57936",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "b0d06ac35876689305fb958f4cc1aa6ca047378a",
+      "closedAt": "2026-12-03T09:41:07Z",
+      "mergedAt": "2026-12-03T09:41:07Z",
+      "mergedBy": "italobusi",
+      "mergeCommit": {
+        "oid": "bcf44c409584f20a1ce90a612c8254c66ddd6efe"
+      },
+      "comments": [
+        {
+          "author": "italobusi",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> The update looks good to me. I have some doubts about the \"per-instruction execution\", as to me strictly speaking it could also refer to software that has been loaded to memory but is waiting/listening on input from user to execution. Not a strong opinion, so fine for me to keep it as is.\n\nBased on our definition, the lifecycle state is still \"running\" while the \"per-instruction execution\" state is open to debate, but outside the scope of this document.\n\nI have slightly update the text: b0d06ac35876689305fb958f4cc1aa6ca047378a\n\nIn order to speed-up the work, I am merging all the PRs and submitting a new I-D\n\nWe can upload a new version of the I-D if there are some other text changes needed",
+          "createdAt": "2026-12-03T09:40:38Z",
+          "updatedAt": "2026-12-03T09:40:38Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOKiDYo88AAAABbFdFwA",
@@ -13610,8 +13696,47 @@
               "updatedAt": "2026-11-30T14:21:46Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDOKiDYo88AAAABb0GF4w",
+          "commit": {
+            "abbreviatedOid": "75b8332"
+          },
+          "author": "aguoietf",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "The update looks good to me. I have some doubts about the \"per-instruction execution\", as to me strictly speaking it could also refer to software that has been loaded to memory but is waiting/listening on input from user to execution. Not a strong opinion, so fine for me to keep it as is.",
+          "createdAt": "2026-12-03T00:27:17Z",
+          "updatedAt": "2026-12-03T00:27:17Z",
+          "comments": []
         }
       ]
+    },
+    {
+      "number": 194,
+      "id": "PR_kwDOKiDYo88AAAABT4luOQ",
+      "title": "Addressing Gorry follow-up IESG comment",
+      "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/pull/194",
+      "state": "OPEN",
+      "author": "italobusi",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "See: https://github.com/ietf-ivy-wg/network-inventory-yang/issues/177#issuecomment-7382339999",
+      "createdAt": "2026-12-03T15:18:52Z",
+      "updatedAt": "2026-12-03T15:19:47Z",
+      "baseRepository": "ietf-ivy-wg/network-inventory-yang",
+      "baseRefName": "main",
+      "baseRefOid": "ead1ccefb1bae139e4a274ba1b31b3083f391388",
+      "headRepository": "ietf-ivy-wg/network-inventory-yang",
+      "headRefName": "iesg-review-01",
+      "headRefOid": "4a968d74f23fbdbf8bfb2e845a399ce9e998908d",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
