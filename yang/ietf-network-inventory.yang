@@ -66,7 +66,7 @@ module ietf-network-inventory {
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.";
 
-  revision 2026-11-18 {
+  revision 2026-11-30 {
     description
       "Initial version";
     reference
@@ -208,31 +208,31 @@ module ietf-network-inventory {
     list software-rev {
       key "name";
       description
-        "The list of the software modules representing the running
+        "The list of the software images representing the running
          software images within the entity (e.g., component).";
       leaf name {
         type string;
         description
-          "The vendor-specific name of the software module.";
+          "The vendor-specific name of the software image.";
       }
       leaf revision {
         type string;
         description
           "The vendor-specific revision string of the software
-           module when not implicitly defined as part of the name of
-           the software module.";
+           image when not implicitly defined as part of the name of
+           the software image.";
       }
       list patch {
         key "revision";
         description
           "The list of the running software patches for the software
-           module.";
+           image.";
         leaf revision {
           type string;
           description
             "The vendor-specific revision string of the software
              patch when not implicitly defined as part of the name or
-             revision of the software module.";
+             revision of the software image.";
         }
       }
     }

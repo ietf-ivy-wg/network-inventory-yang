@@ -456,14 +456,20 @@ The scope of the list is to provide information about the software images that a
 
 The term "software image" in this document refers to a software binary image which can be run on a system with lifecycle state (e.g., running, inactive/standby).
 
-The term "running" in this document refers to the software images that the controller has discovered as running in the network element or component as explained in {{operational}}. How a controller discovers and keeps synchronized running software information as well as how it manages transient state (e.g., reboot or loss of connectivity with the network element) are outside the scope of this document.
+In this context, the term "running" refers to the lifecycle state (as opposed to
+per-instruction execution state) of a software image that has been loaded and
+started on the network element or component (as opposed to software images stored
+in an inactive/standby lifecycle state), as discovered by the controller (see {{operational}}).
+How a controller discovers and keeps synchronized running software information
+as well as how it manages transient state
+(e.g., reboot or loss of connectivity with the network element) are outside the scope of this document.
 
 The data model supports scenarios where multiple software images can be running within the entity.
 For example, one Operating System and one or more application software images can be running in a network element, and, in the same way, one bootloader, one firmware and one or more Field-Programmable Gate Array (FPGA) software images can be running on a component like a circuit pack.
 
 For each software image running on the entity, the name and version information are provided.
 
-The representation of inactive or standby software modules within the
+The representation of inactive or standby software images within the
 network inventory is outside the scope of this document and it can be
 addressed by augmenting the base inventory model, such as the
 extension defined in {{?I-D.ietf-ivy-network-inventory-software}}.
@@ -619,9 +625,9 @@ Specifically, the following subtrees and data nodes have particular sensitivitie
 
 - "/nwi:network-inventory/nwi:network-elements"
 
-> This subtree reports the inventory information for all the network elements and their hardware components deployed within the network as well as of the software images being discovered as running on these network elements and components. Unauthorized access to this subtree can disclose this information. A malicious attacker can use this information to perform targeted attacks against network elements, hardware components or software images with known vulnerabilities.
+> This subtree reports the inventory information for all the network elements and their hardware components deployed within the network (such as manufacturer names, product names, part numbers, and hardware revisions) as well as the running software images (including their names, revisions, and applied patches). Unauthorized access to this subtree can disclose these product and version details, allowing a malicious attacker to perform targeted attacks against network elements, hardware components, or software images with known vulnerabilities.
 
-> In large networks, the massive volume of reported data can cause scalability issues, as reported in {{scalability}}. A malicious attacker could leverage this to cause  resource exhaustion.
+> In large networks, the massive volume of reported data can cause scalability issues, as reported in {{scalability}}. A malicious attacker could leverage this to cause resource exhaustion.
 
 Modules that use the groupings that are defined in this document
 should identify the corresponding security considerations. For example, reusing the "component-attributes" grouping may expose sensitive information.
