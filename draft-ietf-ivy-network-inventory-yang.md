@@ -185,7 +185,7 @@ summarizes all of the substitutions that are needed.
 Please apply the following replacements:
 
 - XXXX --> the assigned RFC number for this I-D
-- 2026-11-18 --> the actual date of the publication of this document
+- 2026-12-03 --> the actual date of the publication of this document
 
 # Terminology and Notations
 
@@ -544,7 +544,7 @@ Although using a "union" adds some complexity and overhead to data parsing, clea
 {::include yang/ietf-network-inventory.yang}
 ~~~~
 {:#fig-nwi-yang title="Network inventory YANG module"
-sourcecode-markers="true" sourcecode-name="ietf-network-inventory@2026-11-18.yang"}
+sourcecode-markers="true" sourcecode-name="ietf-network-inventory@2026-12-03.yang"}
 
 # Operational Considerations {#operational}
 
@@ -588,12 +588,12 @@ When this model is used, the source of truth for the inventory data in the scope
 
 Deployments of the data model defined in this document in large-scale
 networks can generate substantial data payloads during full
-inventory retrievals.  To prevent these large transfers from
+inventory retrievals.
+To prevent these large transfers from
 causing network congestion or adversely impacting critical
-operational traffic, the underlying transport sessions SHOULD be
-managed carefully.
+operational traffic, congestion management of the underlying transport sessions is needed.
 
-Operators should ensure that the transport method chosen for
+Operators can ensure that the transport method chosen for
 retrieval either utilizes native congestion control mechanisms,
 operates over network paths with pre-provisioned capacity, or
 implements rate-limiting mechanisms (such as circuit breakers)
@@ -691,7 +691,7 @@ The OpenConfig platform data model, defined by the "openconfig-platform" and "op
 | removable                           | is-fru                                 |        |
 | oper-status                         |                                        | State data |
 | empty                               |                                        | If there is no other component that refers to a holder as a parent, it can be considered empty |
-| parent                              | parent                      |          | In OpenConfig, the "parent" data node is a "leaf" and not a "leaf-list" |
+| parent                              | parent                                 | In OpenConfig, the "parent" data node is a "leaf" and not a "leaf-list" |
 | redundant-role                      |                                        | Functional information, may be part of a future augmentation |
 | last-switchover-reason              |                                        | State data |
 | last-switchover-time                |                                        | State data |
