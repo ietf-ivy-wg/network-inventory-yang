@@ -185,7 +185,7 @@ summarizes all of the substitutions that are needed.
 Please apply the following replacements:
 
 - XXXX --> the assigned RFC number for this I-D
-- 2026-11-18 --> the actual date of the publication of this document
+- 2026-12-03 --> the actual date of the publication of this document
 
 # Terminology and Notations
 
@@ -544,7 +544,7 @@ Although using a "union" adds some complexity and overhead to data parsing, clea
 {::include yang/ietf-network-inventory.yang}
 ~~~~
 {:#fig-nwi-yang title="Network inventory YANG module"
-sourcecode-markers="true" sourcecode-name="ietf-network-inventory@2026-11-18.yang"}
+sourcecode-markers="true" sourcecode-name="ietf-network-inventory@2026-12-03.yang"}
 
 # Operational Considerations {#operational}
 
