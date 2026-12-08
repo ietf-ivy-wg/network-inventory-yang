@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T22:58:59.678178+00:00",
+  "timestamp": "2026-12-08T09:09:28.927118+00:00",
   "repo": "ietf-ivy-wg/network-inventory-yang",
   "labels": [
     {
@@ -13724,7 +13724,7 @@
       "labels": [],
       "body": "See: https://github.com/ietf-ivy-wg/network-inventory-yang/issues/177#issuecomment-7382339999",
       "createdAt": "2026-12-03T15:18:52Z",
-      "updatedAt": "2026-12-03T15:19:47Z",
+      "updatedAt": "2026-12-07T14:44:55Z",
       "baseRepository": "ietf-ivy-wg/network-inventory-yang",
       "baseRefName": "main",
       "baseRefOid": "ead1ccefb1bae139e4a274ba1b31b3083f391388",
@@ -13736,7 +13736,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOKiDYo88AAAABcvCF6w",
+          "commit": {
+            "abbreviatedOid": "4a968d7"
+          },
+          "author": "aguoietf",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T14:44:55Z",
+          "updatedAt": "2026-12-07T14:44:55Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
