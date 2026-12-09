@@ -587,17 +587,16 @@ When this model is used, the source of truth for the inventory data in the scope
 ## Transport Performance Considerations
 
 Deployments of the data model defined in this document in large-scale
-networks can generate substantial data payloads during full
-inventory retrievals.
-To prevent these large transfers from
-causing network congestion or adversely impacting critical
-operational traffic, congestion management of the underlying transport sessions is needed.
+networks can generate substantial data payloads during full inventory
+retrievals.
 
-Operators can ensure that the transport method chosen for
-retrieval either utilizes native congestion control mechanisms,
-operates over network paths with pre-provisioned capacity, or
-implements rate-limiting mechanisms (such as circuit breakers)
-to safely throttle large-volume data transfers.
+To prevent these large transfers from causing network
+congestion or adversely impacting critical operational traffic, the
+underlying transport session chosen for retrieval needs to
+either utilize a congestion control mechanism (e.g., TCP),
+implement a rate-limiting mechanism (such as a circuit breaker)
+to safely throttle large-volume data transfers, or to
+operate only over network paths with pre-provisioned capacity.
 
 # Security Considerations {#security}
 
