@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:09:28.927118+00:00",
+  "timestamp": "2026-12-10T12:14:37.426693+00:00",
   "repo": "ietf-ivy-wg/network-inventory-yang",
   "labels": [
     {
@@ -13717,24 +13717,26 @@
       "id": "PR_kwDOKiDYo88AAAABT4luOQ",
       "title": "Addressing Gorry follow-up IESG comment",
       "url": "https://github.com/ietf-ivy-wg/network-inventory-yang/pull/194",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "italobusi",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "See: https://github.com/ietf-ivy-wg/network-inventory-yang/issues/177#issuecomment-7382339999",
       "createdAt": "2026-12-03T15:18:52Z",
-      "updatedAt": "2026-12-07T14:44:55Z",
+      "updatedAt": "2026-12-10T09:35:42Z",
       "baseRepository": "ietf-ivy-wg/network-inventory-yang",
       "baseRefName": "main",
       "baseRefOid": "ead1ccefb1bae139e4a274ba1b31b3083f391388",
       "headRepository": "ietf-ivy-wg/network-inventory-yang",
       "headRefName": "iesg-review-01",
-      "headRefOid": "4a968d74f23fbdbf8bfb2e845a399ce9e998908d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "6b35bbd1542f74033b07380d203f9a1f8fc97c1d",
+      "closedAt": "2026-12-10T09:35:42Z",
+      "mergedAt": "2026-12-10T09:35:42Z",
+      "mergedBy": "italobusi",
+      "mergeCommit": {
+        "oid": "0c688ac9e5d489c0481077497460c9fd9a58b0f9"
+      },
       "comments": [],
       "reviews": [
         {
@@ -13748,6 +13750,32 @@
           "body": "",
           "createdAt": "2026-12-07T14:44:55Z",
           "updatedAt": "2026-12-07T14:44:55Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOKiDYo88AAAABdeBUfQ",
+          "commit": {
+            "abbreviatedOid": "6b35bbd"
+          },
+          "author": "aguoietf",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-10T02:09:36Z",
+          "updatedAt": "2026-12-10T02:09:36Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOKiDYo88AAAABdhO-_A",
+          "commit": {
+            "abbreviatedOid": "6b35bbd"
+          },
+          "author": "manzoro",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Looks fine for me!",
+          "createdAt": "2026-12-10T08:04:36Z",
+          "updatedAt": "2026-12-10T08:04:36Z",
           "comments": []
         }
       ]
