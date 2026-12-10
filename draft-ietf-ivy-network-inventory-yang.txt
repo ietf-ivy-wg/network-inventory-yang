@@ -5,7 +5,7 @@
 IVY Working Group                                                  C. Yu
 Internet-Draft                                       Huawei Technologies
 Intended status: Standards Track                              S. Belotti
-Expires: 6 June 2027                                               Nokia
+Expires: 13 June 2027                                              Nokia
                                                           J.-F. Bouquier
                                                                 Vodafone
                                                             F. Peruzzini
@@ -14,7 +14,7 @@ Expires: 6 June 2027                                               Nokia
                                                                    Cisco
                                                                  I. Busi
                                                      Huawei Technologies
-                                                         3 December 2026
+                                                        10 December 2026
 
 
               A Base YANG Data Model for Network Inventory
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 13 June 2027.
 
 Copyright Notice
 
@@ -229,7 +229,7 @@ Table of Contents
 
    *  XXXX --> the assigned RFC number for this I-D
 
-   *  2026-11-18 --> the actual date of the publication of this document
+   *  2026-12-03 --> the actual date of the publication of this document
 
 2.  Terminology and Notations
 
@@ -809,7 +809,7 @@ Table of Contents
 
 4.  YANG Data Model for Network Inventory
 
-   <CODE BEGINS> file "ietf-network-inventory@2026-11-18.yang"
+   <CODE BEGINS> file "ietf-network-inventory@2026-12-03.yang"
    module ietf-network-inventory {
      yang-version 1.1;
      namespace "urn:ietf:params:xml:ns:yang:ietf-network-inventory";
@@ -850,7 +850,10 @@ Table of Contents
                   <fabio.peruzzini@fibercop.com>
 
         Editor:   Phil Bedard
-                  <phbedard@cisco.com>";
+                  <phbedard@cisco.com>
+
+        Editor:   Italo Busi
+                  <italo.busi@huawei.com>";
      description
        "This module defines a base model for retrieving network
         inventory.
@@ -878,7 +881,7 @@ Table of Contents
         described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
         they appear in all capitals, as shown here.";
 
-     revision 2026-11-30 {
+     revision 2026-12-03 {
        description
          "Initial version";
        reference
@@ -1424,15 +1427,15 @@ Table of Contents
 
    Deployments of the data model defined in this document in large-scale
    networks can generate substantial data payloads during full inventory
-   retrievals.  To prevent these large transfers from causing network
-   congestion or adversely impacting critical operational traffic, the
-   underlying transport sessions SHOULD be managed carefully.
+   retrievals.
 
-   Operators should ensure that the transport method chosen for
-   retrieval either utilizes native congestion control mechanisms,
-   operates over network paths with pre-provisioned capacity, or
-   implements rate-limiting mechanisms (such as circuit breakers) to
-   safely throttle large-volume data transfers.
+   To prevent these large transfers from causing network congestion or
+   adversely impacting critical operational traffic, the underlying
+   transport session chosen for retrieval needs to either utilize a
+   congestion control mechanism (e.g., TCP), implement a rate-limiting
+   mechanism (such as a circuit breaker) to safely throttle large-volume
+   data transfers, or to operate only over network paths with pre-
+   provisioned capacity.
 
 6.  Security Considerations
 
@@ -1752,103 +1755,98 @@ Appendix B.  Comparison With OpenConfig Platform YANG Data Model
    component attributes between the "openconfig-platform" YANG module in
    [OpenConfig] and the "ietf-network-inventory" module in Section 4.
 
-   +=============+===========+===================================+===========+
-   |Attributes in|Attributes |Remark                             |           |
-   |"openconfig- |in "ietf-  |                                   |           |
-   |platform"    |network-   |                                   |           |
-   |             |inventory" |                                   |           |
-   +=============+===========+===================================+===========+
-   |name         |name       |In OpenConfig the name attribute is|           |
-   |             |           |also a key (see Section 3.5.2)     |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |type         |class      |See Table 3 for the comparison     |           |
-   |             |           |between "oc-platform-              |           |
-   |             |           |type:OPENCONFIG_HARDWARE_COMPONENT"|           |
-   |             |           |and "ianahw:hardware-class"        |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |id           |           |Deprecated                         |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |location     |           |Deprecated                         |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |description  |description|                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |mfg-name     |mfg-name   |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |mfg-date     |mfg-date   |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |hardware-    |hardware-  |                                   |           |
-   |version      |rev        |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |firmware-    |software-  |Items of "software-rev" list that  |           |
-   |version      |rev*       |provide firmware information       |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |software-    |software-  |Items of "software-rev" list that  |           |
-   |version      |rev*       |provide software information       |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |serial-no    |serial-    |                                   |           |
-   |             |number     |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |part-no      |part-number|                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |clei-code    |uri        |CLEI code can be mapped into a URI |           |
-   |             |           |as defined in [RFC4152]            |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |removable    |is-fru     |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |oper-status  |           |State data                         |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |empty        |           |If there is no other component that|           |
-   |             |           |refers to a holder as a parent, it |           |
-   |             |           |can be considered empty            |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |parent       |parent     |                                   |In         |
-   |             |           |                                   |OpenConfig,|
-   |             |           |                                   |the        |
-   |             |           |                                   |"parent"   |
-   |             |           |                                   |data node  |
-   |             |           |                                   |is a "leaf"|
-   |             |           |                                   |and not a  |
-   |             |           |                                   |"leaf-list"|
-   +-------------+-----------+-----------------------------------+-----------+
-   |redundant-   |           |Functional information, may be part|           |
-   |role         |           |of a future augmentation           |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |last-        |           |State data                         |           |
-   |switchover-  |           |                                   |           |
-   |reason       |           |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |last-        |           |State data                         |           |
-   |switchover-  |           |                                   |           |
-   |time         |           |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |last-reboot- |           |State data                         |           |
-   |reason       |           |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |last-reboot- |           |State data                         |           |
-   |time         |           |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |switchover-  |           |State data                         |           |
-   |ready        |           |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |temperature  |           |Performance data                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |memory       |           |Performance data                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |allocated-   |           |State/performance data             |           |
-   |power        |           |                                   |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |used-power   |           |State/performance data             |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |pcie         |           |Alarm data                         |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |properties   |           |Generic properties can be handled  |           |
-   |             |           |as part of "description"           |           |
-   +-------------+-----------+-----------------------------------+-----------+
-   |subcomponents|           |Duplicated information with respect|           |
-   |             |           |to the "parent" data node, to      |           |
-   |             |           |support reverse navigation from    |           |
-   |             |           |parent to children components      |           |
-   +-------------+-----------+-----------------------------------+-----------+
+    +===============+===========+=====================================+
+    | Attributes in |Attributes | Remark                              |
+    | "openconfig-  |in "ietf-  |                                     |
+    | platform"     |network-   |                                     |
+    |               |inventory" |                                     |
+    +===============+===========+=====================================+
+    | name          |name       | In OpenConfig the name attribute is |
+    |               |           | also a key (see Section 3.5.2)      |
+    +---------------+-----------+-------------------------------------+
+    | type          |class      | See Table 3 for the comparison      |
+    |               |           | between "oc-platform-               |
+    |               |           | type:OPENCONFIG_HARDWARE_COMPONENT" |
+    |               |           | and "ianahw:hardware-class"         |
+    +---------------+-----------+-------------------------------------+
+    | id            |           | Deprecated                          |
+    +---------------+-----------+-------------------------------------+
+    | location      |           | Deprecated                          |
+    +---------------+-----------+-------------------------------------+
+    | description   |description|                                     |
+    +---------------+-----------+-------------------------------------+
+    | mfg-name      |mfg-name   |                                     |
+    +---------------+-----------+-------------------------------------+
+    | mfg-date      |mfg-date   |                                     |
+    +---------------+-----------+-------------------------------------+
+    | hardware-     |hardware-  |                                     |
+    | version       |rev        |                                     |
+    +---------------+-----------+-------------------------------------+
+    | firmware-     |software-  | Items of "software-rev" list that   |
+    | version       |rev*       | provide firmware information        |
+    +---------------+-----------+-------------------------------------+
+    | software-     |software-  | Items of "software-rev" list that   |
+    | version       |rev*       | provide software information        |
+    +---------------+-----------+-------------------------------------+
+    | serial-no     |serial-    |                                     |
+    |               |number     |                                     |
+    +---------------+-----------+-------------------------------------+
+    | part-no       |part-number|                                     |
+    +---------------+-----------+-------------------------------------+
+    | clei-code     |uri        | CLEI code can be mapped into a URI  |
+    |               |           | as defined in [RFC4152]             |
+    +---------------+-----------+-------------------------------------+
+    | removable     |is-fru     |                                     |
+    +---------------+-----------+-------------------------------------+
+    | oper-status   |           | State data                          |
+    +---------------+-----------+-------------------------------------+
+    | empty         |           | If there is no other component that |
+    |               |           | refers to a holder as a parent, it  |
+    |               |           | can be considered empty             |
+    +---------------+-----------+-------------------------------------+
+    | parent        |parent     | In OpenConfig, the "parent" data    |
+    |               |           | node is a "leaf" and not a "leaf-   |
+    |               |           | list"                               |
+    +---------------+-----------+-------------------------------------+
+    | redundant-    |           | Functional information, may be part |
+    | role          |           | of a future augmentation            |
+    +---------------+-----------+-------------------------------------+
+    | last-         |           | State data                          |
+    | switchover-   |           |                                     |
+    | reason        |           |                                     |
+    +---------------+-----------+-------------------------------------+
+    | last-         |           | State data                          |
+    | switchover-   |           |                                     |
+    | time          |           |                                     |
+    +---------------+-----------+-------------------------------------+
+    | last-reboot-  |           | State data                          |
+    | reason        |           |                                     |
+    +---------------+-----------+-------------------------------------+
+    | last-reboot-  |           | State data                          |
+    | time          |           |                                     |
+    +---------------+-----------+-------------------------------------+
+    | switchover-   |           | State data                          |
+    | ready         |           |                                     |
+    +---------------+-----------+-------------------------------------+
+    | temperature   |           | Performance data                    |
+    +---------------+-----------+-------------------------------------+
+    | memory        |           | Performance data                    |
+    +---------------+-----------+-------------------------------------+
+    | allocated-    |           | State/performance data              |
+    | power         |           |                                     |
+    +---------------+-----------+-------------------------------------+
+    | used-power    |           | State/performance data              |
+    +---------------+-----------+-------------------------------------+
+    | pcie          |           | Alarm data                          |
+    +---------------+-----------+-------------------------------------+
+    | properties    |           | Generic properties can be handled   |
+    |               |           | as part of "description"            |
+    +---------------+-----------+-------------------------------------+
+    | subcomponents |           | Duplicated information with respect |
+    |               |           | to the "parent" data node, to       |
+    |               |           | support reverse navigation from     |
+    |               |           | parent to children components       |
+    +---------------+-----------+-------------------------------------+
 
        Table 2: Comparison between openconfig platform and inventory
                                 data models

@@ -26,17 +26,17 @@ that can be augmented with technology- or application-specific inventory details
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-ivy-network-inventory-yang.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1056,7 +1056,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Yu, et al.</td>
-<td class="center">Expires 6 June 2027</td>
+<td class="center">Expires 13 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1069,12 +1069,12 @@ svg {
 <dd class="internet-draft">draft-ietf-ivy-network-inventory-yang-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-03" class="published">3 December 2026</time>
+<time datetime="2026-12-10" class="published">10 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-13">13 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1143,7 +1143,7 @@ that can be augmented with technology- or application-specific inventory details
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 13 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1376,7 +1376,7 @@ summarizes all of the substitutions that are needed.<a href="#section-1.1-2" cla
             <p id="section-1.1-4.1.1">XXXX --&gt; the assigned RFC number for this I-D<a href="#section-1.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-4.2">
-            <p id="section-1.1-4.2.1">2026-11-18 --&gt; the actual date of the publication of this document<a href="#section-1.1-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-4.2.1">2026-12-03 --&gt; the actual date of the publication of this document<a href="#section-1.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -2077,7 +2077,7 @@ modeled as a separate sub-slot container component.<a href="#section-3.5.3-6" cl
 <span id="name-network-inventory-yang-modu"></span><div id="fig-nwi-yang">
 <figure id="figure-2">
         <div class="breakable lang-yang sourcecode" id="section-4-1.1">
-<pre>&lt;CODE BEGINS&gt; file "ietf-network-inventory@2026-11-18.yang"
+<pre>&lt;CODE BEGINS&gt; file "ietf-network-inventory@2026-12-03.yang"
 
 module ietf-network-inventory {
   yang-version 1.1;
@@ -2119,7 +2119,10 @@ module ietf-network-inventory {
                &lt;fabio.peruzzini@fibercop.com&gt;
 
      Editor:   Phil Bedard
-               &lt;phbedard@cisco.com&gt;";
+               &lt;phbedard@cisco.com&gt;
+
+     Editor:   Italo Busi
+               &lt;italo.busi@huawei.com&gt;";
   description
     "This module defines a base model for retrieving network
      inventory.
@@ -2147,7 +2150,7 @@ module ietf-network-inventory {
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.";
 
-  revision 2026-11-30 {
+  revision 2026-12-03 {
     description
       "Initial version";
     reference
@@ -2646,16 +2649,15 @@ exposes.<a href="#section-5-9" class="pilcrow">¶</a></p>
 <a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-transport-performance-consi" class="section-name selfRef">Transport Performance Considerations</a>
         </h3>
 <p id="section-5.1-1">Deployments of the data model defined in this document in large-scale
-networks can generate substantial data payloads during full
-inventory retrievals.  To prevent these large transfers from
-causing network congestion or adversely impacting critical
-operational traffic, the underlying transport sessions SHOULD be
-managed carefully.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.1-2">Operators should ensure that the transport method chosen for
-retrieval either utilizes native congestion control mechanisms,
-operates over network paths with pre-provisioned capacity, or
-implements rate-limiting mechanisms (such as circuit breakers)
-to safely throttle large-volume data transfers.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+networks can generate substantial data payloads during full inventory
+retrievals.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">To prevent these large transfers from causing network
+congestion or adversely impacting critical operational traffic, the
+underlying transport session chosen for retrieval needs to
+either utilize a congestion control mechanism (e.g., TCP),
+implement a rate-limiting mechanism (such as a circuit breaker)
+to safely throttle large-volume data transfers, or to
+operate only over network paths with pre-provisioned capacity.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2973,7 +2975,6 @@ module: ietf-network-inventory
             <th class="text-left" rowspan="1" colspan="1">Attributes in "openconfig-platform"</th>
             <th class="text-left" rowspan="1" colspan="1">Attributes in "ietf-network-inventory"</th>
             <th class="text-left" rowspan="1" colspan="1">Remark</th>
-            <th class="text-left" rowspan="1" colspan="1"> </th>
           </tr>
         </thead>
         <tbody>
@@ -2981,72 +2982,60 @@ module: ietf-network-inventory
             <td class="text-left" rowspan="1" colspan="1">name</td>
             <td class="text-left" rowspan="1" colspan="1">name</td>
             <td class="text-left" rowspan="1" colspan="1">In OpenConfig the name attribute is also a key (see <a href="#component-id" class="auto internal xref">Section 3.5.2</a>)</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">type</td>
             <td class="text-left" rowspan="1" colspan="1">class</td>
             <td class="text-left" rowspan="1" colspan="1">See <a href="#tab-oc-hw" class="auto internal xref">Table 3</a> for the comparison between "oc-platform-type:OPENCONFIG_HARDWARE_COMPONENT" and "ianahw:hardware-class"</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">id</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Deprecated</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">location</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Deprecated</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">description</td>
             <td class="text-left" rowspan="1" colspan="1">description</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">mfg-name</td>
             <td class="text-left" rowspan="1" colspan="1">mfg-name</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">mfg-date</td>
             <td class="text-left" rowspan="1" colspan="1">mfg-date</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">hardware-version</td>
             <td class="text-left" rowspan="1" colspan="1">hardware-rev</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">firmware-version</td>
             <td class="text-left" rowspan="1" colspan="1">software-rev*</td>
             <td class="text-left" rowspan="1" colspan="1">Items of "software-rev" list that provide firmware information</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">software-version</td>
             <td class="text-left" rowspan="1" colspan="1">software-rev*</td>
             <td class="text-left" rowspan="1" colspan="1">Items of "software-rev" list that provide software information</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">serial-no</td>
             <td class="text-left" rowspan="1" colspan="1">serial-number</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">part-no</td>
             <td class="text-left" rowspan="1" colspan="1">part-number</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
@@ -3054,109 +3043,91 @@ module: ietf-network-inventory
             <td class="text-left" rowspan="1" colspan="1">uri</td>
             <td class="text-left" rowspan="1" colspan="1">CLEI code can be mapped into a URI as defined in <span>[<a href="#RFC4152" class="cite xref">RFC4152</a>]</span>
 </td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">removable</td>
             <td class="text-left" rowspan="1" colspan="1">is-fru</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">oper-status</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">empty</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">If there is no other component that refers to a holder as a parent, it can be considered empty</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">parent</td>
             <td class="text-left" rowspan="1" colspan="1">parent</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">In OpenConfig, the "parent" data node is a "leaf" and not a "leaf-list"</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">redundant-role</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Functional information, may be part of a future augmentation</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">last-switchover-reason</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">last-switchover-time</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">last-reboot-reason</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">last-reboot-time</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">switchover-ready</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">temperature</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Performance data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">memory</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Performance data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">allocated-power</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State/performance data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">used-power</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">State/performance data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">pcie</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Alarm data</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">properties</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Generic properties can be handled as part of "description"</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">subcomponents</td>
             <td class="text-left" rowspan="1" colspan="1"> </td>
             <td class="text-left" rowspan="1" colspan="1">Duplicated information with respect to the "parent" data node, to support reverse navigation from parent to children components</td>
-            <td class="text-left" rowspan="1" colspan="1"> </td>
           </tr>
         </tbody>
       </table>
